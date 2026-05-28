@@ -22,6 +22,7 @@
             --color-accent-gold: #d4a855;
             --color-accent-gold-light: #e8c078;
             --color-accent-gold-dark: #b8923d;
+            --color-accent-green: #4CAF50;
             --color-text-primary: #f5f5f0;
             --color-text-secondary: #b8b5a8;
             --color-border: rgba(212, 168, 85, 0.2);
@@ -147,7 +148,7 @@
         /* Hero Section */
         .hero-section {
             position: relative;
-            padding: 4rem 0 3rem;
+            padding: 3rem 0;
             background: radial-gradient(ellipse at top, var(--color-bg-secondary) 0%, var(--color-bg-primary) 70%);
             overflow: hidden;
         }
@@ -164,21 +165,23 @@
             pointer-events: none;
         }
 
-        .hero-title {
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            color: var(--color-accent-gold);
-            margin-bottom: 1rem;
-            text-shadow: 0 2px 20px rgba(212, 168, 85, 0.2);
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
         }
 
-        .hero-subtitle {
-            font-size: 1.15rem;
-            color: var(--color-text-secondary);
-            max-width: 600px;
-            margin: 0 auto 2rem;
-            line-height: 1.7;
+        @media (max-width: 991px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 1;
         }
 
         .hero-badge {
@@ -194,97 +197,223 @@
             margin-bottom: 1.5rem;
         }
 
-        /* Carousel */
-        .carousel-wrapper {
-            max-width: 800px;
-            margin: 0 auto;
+        .hero-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(2.25rem, 5vw, 3.5rem);
+            color: var(--color-accent-gold);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 20px rgba(212, 168, 85, 0.2);
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        /* Product Highlight Card */
+        .product-highlight {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-highlight-inner {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .product-highlight-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-bg-card);
+            border-radius: 12px;
+            font-size: 1.5rem;
+            color: var(--color-accent-gold);
+        }
+
+        .product-highlight-info h4 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            color: var(--color-text-primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .product-highlight-info p {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .product-highlight-price {
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .product-highlight-price .price {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--color-accent-gold);
+        }
+
+        .product-highlight-price .unit {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+        }
+
+        @media (max-width: 576px) {
+            .product-highlight-inner {
+                flex-wrap: wrap;
+            }
+            .product-highlight-price {
+                margin-left: 0;
+                margin-top: 0.75rem;
+                text-align: left;
+                width: 100%;
+                padding-top: 0.75rem;
+                border-top: 1px solid var(--color-border);
+            }
+        }
+
+        /* CTA Buttons */
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 991px) {
+            .hero-cta {
+                justify-content: center;
+            }
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--color-accent-gold) 0%, var(--color-accent-gold-dark) 100%);
+            color: var(--color-bg-primary);
+            font-weight: 600;
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 20px rgba(212, 168, 85, 0.3);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 168, 85, 0.4);
+            color: var(--color-bg-primary);
+        }
+
+        .btn-outline-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: var(--color-accent-gold);
+            font-weight: 600;
+            padding: 0.875rem 2rem;
+            border-radius: 50px;
+            border: 2px solid var(--color-accent-gold);
+            font-size: 1rem;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-outline-gold:hover {
+            background: var(--color-accent-gold);
+            color: var(--color-bg-primary);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Image */
+        .hero-image-wrapper {
             position: relative;
         }
 
-        .carousel-inner {
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(212, 168, 85, 0.1);
-        }
-
-        .carousel-item img {
-            height: 400px;
-            width: 100%;
-            object-fit: contain;
-            background: linear-gradient(135deg, var(--color-bg-card) 0%, var(--color-bg-secondary) 100%);
-        }
-
-        @media (max-width: 768px) {
-            .carousel-item img {
-                height: 280px;
+        @media (max-width: 991px) {
+            .hero-image-wrapper {
+                order: -1;
+                max-width: 400px;
+                margin: 0 auto;
             }
         }
 
-        .carousel-control-prev,
-        .carousel-control-next {
-            width: 50px;
-            height: 50px;
+        .hero-image {
+            width: 100%;
+            max-height: 480px;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4));
+        }
+
+        .hero-image-badge {
+            position: absolute;
+            top: 10px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--color-accent-green) 0%, #388e3c 100%);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        /* Feature Pills */
+        .feature-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 991px) {
+            .feature-pills {
+                justify-content: center;
+            }
+        }
+
+        .feature-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
             background: var(--color-bg-card);
             border: 1px solid var(--color-border);
-            border-radius: 50%;
-            top: 50%;
-            transform: translateY(-50%);
-            opacity: 0.9;
-            transition: var(--transition-smooth);
+            padding: 0.4rem 0.85rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
         }
 
-        .carousel-control-prev {
-            left: -25px;
-        }
-
-        .carousel-control-next {
-            right: -25px;
-        }
-
-        @media (max-width: 768px) {
-            .carousel-control-prev {
-                left: 10px;
-            }
-            .carousel-control-next {
-                right: 10px;
-            }
-        }
-
-        .carousel-control-prev:hover,
-        .carousel-control-next:hover {
-            background: var(--color-accent-gold);
-            border-color: var(--color-accent-gold);
-        }
-
-        .carousel-indicators {
-            bottom: -40px;
-        }
-
-        .carousel-indicators [data-bs-target] {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background-color: var(--color-text-secondary);
-            border: none;
-            opacity: 0.5;
-            transition: var(--transition-smooth);
-        }
-
-        .carousel-indicators .active {
-            background-color: var(--color-accent-gold);
-            opacity: 1;
-            transform: scale(1.2);
+        .feature-pill i {
+            color: var(--color-accent-gold);
         }
 
         /* Section Styles */
         .section {
-            padding: 5rem 0;
+            padding: 4rem 0;
         }
 
         .section-title {
             font-family: var(--font-display);
             font-weight: 600;
-            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            font-size: clamp(1.5rem, 3vw, 2rem);
             color: var(--color-accent-gold);
             margin-bottom: 1rem;
             display: flex;
@@ -344,6 +473,56 @@
 
         .feature-item span {
             font-weight: 500;
+        }
+
+        /* Product Gallery */
+        .gallery-section {
+            padding: 4rem 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            aspect-ratio: 1;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-accent-gold);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
         }
 
         /* Location Cards */
@@ -421,49 +600,6 @@
             font-size: 1.75rem;
             color: var(--color-text-primary);
             margin-bottom: 1.5rem;
-        }
-
-        .btn-gold {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: linear-gradient(135deg, var(--color-accent-gold) 0%, var(--color-accent-gold-dark) 100%);
-            color: var(--color-bg-primary);
-            font-weight: 600;
-            padding: 0.875rem 2rem;
-            border-radius: 50px;
-            border: none;
-            font-size: 1rem;
-            text-decoration: none;
-            transition: var(--transition-smooth);
-            box-shadow: 0 4px 20px rgba(212, 168, 85, 0.3);
-        }
-
-        .btn-gold:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(212, 168, 85, 0.4);
-            color: var(--color-bg-primary);
-        }
-
-        .btn-outline-gold {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: transparent;
-            color: var(--color-accent-gold);
-            font-weight: 600;
-            padding: 0.875rem 2rem;
-            border-radius: 50px;
-            border: 2px solid var(--color-accent-gold);
-            font-size: 1rem;
-            text-decoration: none;
-            transition: var(--transition-smooth);
-        }
-
-        .btn-outline-gold:hover {
-            background: var(--color-accent-gold);
-            color: var(--color-bg-primary);
-            transform: translateY(-2px);
         }
 
         /* Footer */
@@ -601,6 +737,9 @@
                     <a class="nav-link" href="/product"><i class="bi bi-box-seam me-1"></i>Products</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link" href="/order"><i class="bi bi-cart-check me-1"></i>Order</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="/enquiry"><i class="bi bi-envelope me-1"></i>Enquiry</a>
                 </li>
                 <li class="nav-item">
@@ -612,59 +751,78 @@
 </nav>
 
 <!-- Hero Section -->
-<section class="hero-section text-center">
+<section class="hero-section">
     <div class="container">
-        <div class="hero-badge animate-fade-in">
-            <i class="bi bi-award"></i>
-            <span>FSSAI Certified | 100% Pure</span>
-        </div>
-        <h1 class="hero-title animate-fade-in delay-1">Pure Groundnut Oil</h1>
-        <p class="hero-subtitle animate-fade-in delay-2">
-            Double filtered, chemical-free, and locally sourced from premium Junagadh peanuts. 
-            Experience the authentic taste in every drop.
-        </p>
-        
-        <div class="carousel-wrapper animate-fade-in delay-3">
-            <div id="oilCarousel" class="carousel slide" data-bs-ride="carousel">
-                <!-- Indicators -->
-                <div class="carousel-indicators">
-                    <button type="button" data-bs-target="#oilCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                    <button type="button" data-bs-target="#oilCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                    <button type="button" data-bs-target="#oilCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        <div class="hero-content">
+            <div class="hero-text animate-fade-in">
+                <div class="hero-badge">
+                    <i class="bi bi-award"></i>
+                    <span>FSSAI Certified | 100% Pure</span>
+                </div>
+                <h1 class="hero-title">Premium Groundnut Oil</h1>
+                <p class="hero-subtitle">
+                    Double filtered, chemical-free, and locally sourced from premium Junagadh peanuts. 
+                    Experience the authentic taste of traditional cold-pressed oil.
+                </p>
+
+                <div class="feature-pills">
+                    <span class="feature-pill"><i class="bi bi-check-circle-fill"></i> Cold Pressed</span>
+                    <span class="feature-pill"><i class="bi bi-check-circle-fill"></i> Double Filtered</span>
+                    <span class="feature-pill"><i class="bi bi-check-circle-fill"></i> Chemical Free</span>
+                    <span class="feature-pill"><i class="bi bi-check-circle-fill"></i> Zero Preservatives</span>
                 </div>
 
-                <!-- Slides -->
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
-                        <img src="/images/Oil.jpg" class="d-block w-100" alt="Vandan Groundnut Oil - Premium Quality">
-                    </div>
-                    <div class="carousel-item">
-                        <img src="/images/Oil1.jpg" class="d-block w-100" alt="Vandan Groundnut Oil - Natural Extraction">
-                    </div>
-                    <div class="carousel-item">
-                        <img src="/images/Oil2.jpg" class="d-block w-100" alt="Vandan Groundnut Oil - Family Pack">
+                <!-- 15 Kg Product Highlight -->
+                <div class="product-highlight">
+                    <div class="product-highlight-inner">
+                        <div class="product-highlight-icon">
+                            <i class="bi bi-box-seam-fill"></i>
+                        </div>
+                        <div class="product-highlight-info">
+                            <h4>15 Kg Family Pack</h4>
+                            <p>16.484 Litres | Available in Plastic &amp; Tin</p>
+                        </div>
+                        <div class="product-highlight-price">
+                            <div class="price">Rs. 2,850</div>
+                            <div class="unit">onwards</div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Controls -->
-                <button class="carousel-control-prev" type="button" data-bs-target="#oilCarousel" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Previous</span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#oilCarousel" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Next</span>
-                </button>
+                <div class="hero-cta">
+                    <a href="/order" class="btn-gold">
+                        <i class="bi bi-cart-check"></i> Order Now
+                    </a>
+                    <a href="/product" class="btn-outline-gold">
+                        <i class="bi bi-box-seam"></i> View Products
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-image-wrapper animate-fade-in delay-2">
+                <span class="hero-image-badge"><i class="bi bi-truck me-1"></i> Home Delivery</span>
+                <img src="/images/product-15kg-front.jpg" alt="Vandan 15Kg Groundnut Oil" class="hero-image">
             </div>
         </div>
+    </div>
+</section>
 
-        <div class="mt-5 pt-3 animate-fade-in delay-4">
-            <a href="/product" class="btn-gold me-3">
-                <i class="bi bi-box-seam"></i> View Products
-            </a>
-            <a href="/enquiry" class="btn-outline-gold">
-                <i class="bi bi-chat-dots"></i> Get Quote
-            </a>
+<!-- Product Gallery -->
+<section class="gallery-section">
+    <div class="container">
+        <h2 class="section-title text-center justify-content-center mb-4">
+            <i class="bi bi-images"></i> Our Products
+        </h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="/images/product-15kg-marble.jpg" alt="Vandan 15Kg Groundnut Oil - Front View">
+            </div>
+            <div class="gallery-item">
+                <img src="/images/product-15kg-tin.jpg" alt="Vandan 15Kg Groundnut Oil - Tin Container">
+            </div>
+            <div class="gallery-item">
+                <img src="/images/product-5ltr.jpg" alt="Vandan 5 Litre Groundnut Oil">
+            </div>
         </div>
     </div>
 </section>
@@ -762,12 +920,12 @@
 <!-- CTA Section -->
 <section class="section cta-section">
     <div class="container">
-        <h3 class="cta-title">Have a Question or Want to Order?</h3>
+        <h3 class="cta-title">Ready to Order Your 15 Kg Pack?</h3>
         <p style="color: var(--color-text-secondary); margin-bottom: 2rem;">
-            We offer home delivery within Mehsana city. Get in touch for bulk orders and special pricing.
+            We offer home delivery across Gujarat. Order now and experience pure, authentic groundnut oil.
         </p>
-        <a href="/enquiry" class="btn-gold">
-            <i class="bi bi-chat-dots"></i> Send an Enquiry
+        <a href="/order" class="btn-gold">
+            <i class="bi bi-cart-check"></i> Place Your Order
         </a>
     </div>
 </section>
@@ -801,6 +959,7 @@
                 <ul class="footer-links">
                     <li><a href="/"><i class="bi bi-chevron-right"></i> Home</a></li>
                     <li><a href="/product"><i class="bi bi-chevron-right"></i> Products</a></li>
+                    <li><a href="/order"><i class="bi bi-chevron-right"></i> Order Now</a></li>
                     <li><a href="/enquiry"><i class="bi bi-chevron-right"></i> Enquiry</a></li>
                     <li><a href="/about"><i class="bi bi-chevron-right"></i> About Us</a></li>
                 </ul>
@@ -836,13 +995,6 @@
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    // Initialize carousel with auto-rotation
-    new bootstrap.Carousel(document.querySelector('#oilCarousel'), {
-        interval: 3000,
-        ride: 'carousel',
-        pause: 'hover'
-    });
-
     // Navbar scroll effect
     window.addEventListener('scroll', function() {
         const navbar = document.querySelector('.custom-navbar');

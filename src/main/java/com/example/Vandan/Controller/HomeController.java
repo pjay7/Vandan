@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 @Controller
 public class HomeController {
 
-    @GetMapping("/Home")
+    @GetMapping({"/", "/Home"})
     public String home(Model model) {
         model.addAttribute("index", "Welcome");
         return "index";

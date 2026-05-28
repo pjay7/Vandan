@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order Now - Vandan Groundnut Oil</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Order 100% Pure Vandan Groundnut Oil online. 15 Kg pack with home delivery across Gujarat.">
+
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-bg-primary: #1a1914;
+            --color-bg-secondary: #252420;
+            --color-bg-card: #2d2c26;
+            --color-accent-gold: #d4a855;
+            --color-accent-gold-light: #e8c078;
+            --color-accent-gold-dark: #b8923d;
+            --color-accent-green: #4CAF50;
+            --color-text-primary: #f5f5f0;
+            --color-text-secondary: #b8b5a8;
+            --color-border: rgba(212, 168, 85, 0.2);
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', 'Segoe UI', sans-serif;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-accent-gold-dark);
+            border-radius: 4px;
+        }
+
+        /* Navbar */
+        .custom-navbar {
+            background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-bg-card) 100%);
+            border-bottom: 1px solid var(--color-border);
+            padding: 0.75rem 0;
+            backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+        }
+
+        .custom-navbar .navbar-brand {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: var(--color-accent-gold) !important;
+            letter-spacing: 0.5px;
+            transition: var(--transition-smooth);
+        }
+
+        .custom-navbar .navbar-brand:hover {
+            color: var(--color-accent-gold-light) !important;
+            transform: scale(1.02);
+        }
+
+        .custom-navbar .nav-link {
+            font-family: var(--font-body);
+            font-weight: 500;
+            color: var(--color-text-primary) !important;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .custom-navbar .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent-gold);
+            transition: var(--transition-smooth);
+            transform: translateX(-50%);
+        }
+
+        .custom-navbar .nav-link:hover {
+            color: var(--color-accent-gold) !important;
+        }
+
+        .custom-navbar .nav-link:hover::after {
+            width: 60%;
+        }
+
+        .custom-navbar .navbar-toggler {
+            border: 1px solid var(--color-accent-gold);
+            padding: 0.5rem;
+        }
+
+        .custom-navbar .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%23d4a855' stroke-width='2' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+        }
+
+        @media (max-width: 991px) {
+            .custom-navbar .navbar-collapse {
+                background: var(--color-bg-secondary);
+                padding: 1.5rem;
+                border-radius: 12px;
+                margin-top: 1rem;
+                border: 1px solid var(--color-border);
+            }
+            .custom-navbar .nav-link {
+                padding: 0.75rem 1rem !important;
+            }
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem 0 3rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            padding: 1.5rem 0 2rem;
+        }
+
+        .page-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            color: var(--color-accent-gold);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .page-subtitle {
+            color: var(--color-text-secondary);
+            font-size: 1.05rem;
+        }
+
+        /* Order Layout */
+        .order-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 991px) {
+            .order-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        @media (max-width: 576px) {
+            .form-card {
+                padding: 1.5rem;
+                border-radius: 16px;
+            }
+        }
+
+        .form-section-title {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--color-accent-gold);
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-label .required {
+            color: #e74c3c;
+            margin-left: 2px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            color: var(--color-text-primary);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-accent-gold);
+            box-shadow: 0 0 0 3px rgba(212, 168, 85, 0.15);
+        }
+
+        .form-control::placeholder {
+            color: var(--color-text-secondary);
+            opacity: 0.7;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 576px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Radio Buttons */
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .radio-option input {
+            display: none;
+        }
+
+        .radio-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            background: var(--color-bg-card);
+            border: 2px solid var(--color-border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-align: center;
+        }
+
+        .radio-option input:checked + label {
+            border-color: var(--color-accent-gold);
+            background: rgba(212, 168, 85, 0.1);
+        }
+
+        .radio-option label:hover {
+            border-color: var(--color-accent-gold-light);
+        }
+
+        .radio-option .radio-icon {
+            font-size: 2rem;
+            color: var(--color-accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .radio-option .radio-title {
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .radio-option .radio-price {
+            font-size: 0.85rem;
+            color: var(--color-accent-gold);
+        }
+
+        /* Quantity Selector */
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .qty-btn {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            color: var(--color-accent-gold);
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .qty-btn:hover {
+            background: var(--color-accent-gold);
+            color: var(--color-bg-primary);
+            border-color: var(--color-accent-gold);
+        }
+
+        .qty-input {
+            width: 80px;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* Product Summary Card */
+        .summary-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            position: sticky;
+            top: 100px;
+        }
+
+        @media (max-width: 991px) {
+            .summary-card {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        .summary-product {
+            display: flex;
+            gap: 1rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: 1.25rem;
+        }
+
+        .summary-image {
+            width: 100px;
+            height: 120px;
+            object-fit: contain;
+            background: var(--color-bg-card);
+            border-radius: 12px;
+            padding: 0.5rem;
+        }
+
+        .summary-details h4 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            color: var(--color-text-primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .summary-details p {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(76, 175, 80, 0.15);
+            color: var(--color-accent-green);
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            color: var(--color-text-secondary);
+        }
+
+        .summary-row.total {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .summary-row.total span:last-child {
+            color: var(--color-accent-gold);
+            font-family: var(--font-display);
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--color-accent-gold) 0%, var(--color-accent-gold-dark) 100%);
+            color: var(--color-bg-primary);
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 20px rgba(212, 168, 85, 0.3);
+            margin-top: 1.5rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 168, 85, 0.4);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .alert-success {
+            background: rgba(76, 175, 80, 0.15);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            color: #81c784;
+        }
+
+        .alert i {
+            font-size: 1.25rem;
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+        }
+
+        .trust-badge i {
+            color: var(--color-accent-gold);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--color-bg-secondary) 0%, #1f1e19 100%);
+            padding: 2rem 0;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--color-accent-gold);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-text {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .social-link {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .social-link:hover {
+            background: var(--color-accent-gold);
+            border-color: var(--color-accent-gold);
+            color: var(--color-bg-primary);
+            transform: translateY(-2px);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-accent-gold);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-droplet-half me-2"></i>Vandan Oil
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+            <ul class="navbar-nav gap-2">
+                <li class="nav-item">
+                    <a class="nav-link" href="/"><i class="bi bi-house me-1"></i>Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/product"><i class="bi bi-box-seam me-1"></i>Products</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/enquiry"><i class="bi bi-envelope me-1"></i>Enquiry</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/about"><i class="bi bi-info-circle me-1"></i>About</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header animate-fade-in">
+            <h1 class="page-title">
+                <i class="bi bi-cart-check-fill"></i> Place Your Order
+            </h1>
+            <p class="page-subtitle">Order premium 15 Kg Vandan Groundnut Oil with home delivery</p>
+        </div>
+
+        <!-- Success Message -->
+        <div th:if="${message}" class="alert alert-success animate-fade-in">
+            <i class="bi bi-check-circle-fill"></i>
+            <span th:text="${message}">Order placed successfully!</span>
+        </div>
+
+        <!-- Order Form -->
+        <form th:action="@{/order}" th:object="${order}" method="post" id="orderForm">
+            <div class="order-layout">
+                <!-- Form Section -->
+                <div class="form-card animate-fade-in delay-1">
+                    <!-- Personal Details -->
+                    <h3 class="form-section-title">
+                        <i class="bi bi-person"></i> Personal Details
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Full Name <span class="required">*</span></label>
+                        <input type="text" th:field="*{name}" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Phone Number <span class="required">*</span></label>
+                            <input type="tel" th:field="*{contact}" class="form-control" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email (Optional)</label>
+                            <input type="email" th:field="*{email}" class="form-control" placeholder="your@email.com">
+                        </div>
+                    </div>
+
+                    <!-- Delivery Address -->
+                    <h3 class="form-section-title" style="margin-top: 2rem;">
+                        <i class="bi bi-geo-alt"></i> Delivery Address
+                    </h3>
+
+                    <div class="form-group">
+                        <label class="form-label">Street Address <span class="required">*</span></label>
+                        <textarea th:field="*{address}" class="form-control" placeholder="House/Flat No., Building Name, Street, Landmark" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">City <span class="required">*</span></label>
+                            <input type="text" th:field="*{city}" class="form-control" placeholder="Enter city name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Pincode <span class="required">*</span></label>
+                            <input type="text" th:field="*{pincode}" class="form-control" placeholder="6-digit pincode" pattern="[0-9]{6}" required>
+                        </div>
+                    </div>
+
+                    <!-- Order Details -->
+                    <h3 class="form-section-title" style="margin-top: 2rem;">
+                        <i class="bi bi-box-seam"></i> Order Details
+                    </h3>
+
+                    <div class="form-group">
+                        <label class="form-label">Packaging Type <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" th:field="*{packagingType}" value="plastic" id="plastic" checked>
+                                <label for="plastic">
+                                    <i class="bi bi-box radio-icon"></i>
+                                    <span class="radio-title">Plastic Container</span>
+                                    <span class="radio-price">Rs. 2,850</span>
+                                </label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" th:field="*{packagingType}" value="tin" id="tin">
+                                <label for="tin">
+                                    <i class="bi bi-archive radio-icon"></i>
+                                    <span class="radio-title">Tin Container</span>
+                                    <span class="radio-price">Rs. 3,000</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Quantity</label>
+                        <div class="quantity-selector">
+                            <button type="button" class="qty-btn" onclick="decreaseQty()">
+                                <i class="bi bi-dash"></i>
+                            </button>
+                            <input type="number" th:field="*{quantity}" class="form-control qty-input" min="1" max="10" value="1" id="qtyInput">
+                            <button type="button" class="qty-btn" onclick="increaseQty()">
+                                <i class="bi bi-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Additional Notes (Optional)</label>
+                        <textarea th:field="*{notes}" class="form-control" placeholder="Any special instructions for delivery..." rows="2"></textarea>
+                    </div>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="summary-card animate-fade-in delay-2">
+                    <div class="summary-product">
+                        <img src="/images/product-15kg-front.jpg" alt="Vandan 15Kg Groundnut Oil" class="summary-image">
+                        <div class="summary-details">
+                            <h4>Vandan Groundnut Oil</h4>
+                            <p>15 Kg (16.484 Litres)</p>
+                            <span class="summary-badge">
+                                <i class="bi bi-check-circle-fill"></i> FSSAI Certified
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Packaging</span>
+                        <span id="summaryPackaging">Plastic Container</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Price per unit</span>
+                        <span id="summaryPrice">Rs. 2,850</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Quantity</span>
+                        <span id="summaryQty">1</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="summaryTotal">Rs. 2,850</span>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="bi bi-check2-circle"></i> Place Order
+                    </button>
+
+                    <div class="trust-badges">
+                        <span class="trust-badge"><i class="bi bi-shield-check"></i> Secure</span>
+                        <span class="trust-badge"><i class="bi bi-truck"></i> Home Delivery</span>
+                        <span class="trust-badge"><i class="bi bi-award"></i> 100% Pure</span>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row align-items-center g-3">
+            <div class="col-md-4">
+                <div class="footer-brand">
+                    <i class="bi bi-droplet-half"></i> Vandan Oil
+                </div>
+                <p class="footer-text mb-0">Pure groundnut oil since generations.</p>
+            </div>
+            <div class="col-md-4 text-md-center">
+                <div class="social-links justify-content-md-center">
+                    <a href="https://www.instagram.com/vandan_oil" target="_blank" class="social-link" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="mailto:vandanoil24@gmail.com" class="social-link" aria-label="Email">
+                        <i class="bi bi-envelope"></i>
+                    </a>
+                    <a href="tel:+918735070617" class="social-link" aria-label="Phone">
+                        <i class="bi bi-telephone"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <ul class="footer-links justify-content-md-end">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/product">Products</a></li>
+                    <li><a href="/enquiry">Enquiry</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const pricePerPlastic = 2850;
+    const pricePerTin = 3000;
+
+    function updateSummary() {
+        const packaging = document.querySelector('input[name="packagingType"]:checked').value;
+        const qty = parseInt(document.getElementById('qtyInput').value) || 1;
+        const price = packaging === 'tin' ? pricePerTin : pricePerPlastic;
+        const total = price * qty;
+
+        document.getElementById('summaryPackaging').textContent = packaging === 'tin' ? 'Tin Container' : 'Plastic Container';
+        document.getElementById('summaryPrice').textContent = 'Rs. ' + price.toLocaleString();
+        document.getElementById('summaryQty').textContent = qty;
+        document.getElementById('summaryTotal').textContent = 'Rs. ' + total.toLocaleString();
+    }
+
+    function decreaseQty() {
+        const input = document.getElementById('qtyInput');
+        if (parseInt(input.value) > 1) {
+            input.value = parseInt(input.value) - 1;
+            updateSummary();
+        }
+    }
+
+    function increaseQty() {
+        const input = document.getElementById('qtyInput');
+        if (parseInt(input.value) < 10) {
+            input.value = parseInt(input.value) + 1;
+            updateSummary();
+        }
+    }
+
+    // Event listeners
+    document.querySelectorAll('input[name="packagingType"]').forEach(radio => {
+        radio.addEventListener('change', updateSummary);
+    });
+
+    document.getElementById('qtyInput').addEventListener('change', function() {
+        if (this.value < 1) this.value = 1;
+        if (this.value > 10) this.value = 10;
+        updateSummary();
+    });
+
+    // Initial update
+    updateSummary();
+</script>
+</body>
+</html>
