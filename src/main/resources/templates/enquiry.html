@@ -1,158 +1,760 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
-    <title>Enquiry</title>
     <meta charset="UTF-8">
+    <title>Enquiry - Vandan Groundnut Oil</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Send us your enquiry about Vandan Groundnut Oil. We respond within 24 hours.">
+
+    <!-- Bootstrap 5 & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --color-bg-primary: #1a1914;
+            --color-bg-secondary: #252420;
+            --color-bg-card: #2d2c26;
+            --color-accent-gold: #d4a855;
+            --color-accent-gold-light: #e8c078;
+            --color-accent-gold-dark: #b8923d;
+            --color-text-primary: #f5f5f0;
+            --color-text-secondary: #b8b5a8;
+            --color-border: rgba(212, 168, 85, 0.2);
+            --color-error: #ef4444;
+            --color-success: #22c55e;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', 'Segoe UI', sans-serif;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: #2c2b24;
-            color: #f1f1e6;
-            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        .footer {
-            background-color: #3e3f1c;
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-accent-gold-dark);
+            border-radius: 4px;
         }
 
-        .footer a {
-            color: #f0f0f0;
-            text-decoration: none;
-        }
-
-        .footer a:hover {
-            text-decoration: underline;
-        }
-
+        /* Navbar */
         .custom-navbar {
-            background: linear-gradient(to right, #3b3a2e, #4d4c3b);
-            border-bottom: 1px solid rgba(218, 165, 32, 0.3);
+            background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-bg-card) 100%);
+            border-bottom: 1px solid var(--color-border);
+            padding: 0.75rem 0;
+            backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+        }
+
+        .custom-navbar.scrolled {
+            background: rgba(37, 36, 32, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
         }
 
         .custom-navbar .navbar-brand {
-            color: #daa520 !important;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: var(--color-accent-gold) !important;
             letter-spacing: 0.5px;
+            transition: var(--transition-smooth);
+        }
+
+        .custom-navbar .navbar-brand:hover {
+            color: var(--color-accent-gold-light) !important;
+            transform: scale(1.02);
         }
 
         .custom-navbar .nav-link {
-            color: #f8f9fa !important;
-            transition: color 0.3s ease, transform 0.3s ease;
+            font-family: var(--font-body);
+            font-weight: 500;
+            color: var(--color-text-primary) !important;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .custom-navbar .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent-gold);
+            transition: var(--transition-smooth);
+            transform: translateX(-50%);
         }
 
         .custom-navbar .nav-link:hover {
-            color: #daa520 !important;
-            transform: translateY(-2px);
+            color: var(--color-accent-gold) !important;
+        }
+
+        .custom-navbar .nav-link:hover::after {
+            width: 60%;
         }
 
         .custom-navbar .navbar-toggler {
-            border-color: #daa520;
+            border: 1px solid var(--color-accent-gold);
+            padding: 0.5rem;
         }
 
         .custom-navbar .navbar-toggler-icon {
-            background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28218, 165, 32, 1%29' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
-        }
-
-        .form-control,
-        .form-control:focus,
-        textarea {
-            background-color: #3e3d34;
-            border: 1px solid #daa520;
-            color: #fff;
-        }
-
-        .form-label {
-            color: #daa520;
-        }
-
-        .btn-gold {
-            background-color: #daa520;
-            color: #2c2b24;
-            border: none;
-        }
-
-        .btn-gold:hover {
-            background-color: #c99f1a;
+            background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%23d4a855' stroke-width='2' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
         }
 
         @media (max-width: 991px) {
             .custom-navbar .navbar-collapse {
-                background-color: #2c2b24;
-                padding: 1rem;
-                border-radius: 0.5rem;
+                background: var(--color-bg-secondary);
+                padding: 1.5rem;
+                border-radius: 12px;
+                margin-top: 1rem;
+                border: 1px solid var(--color-border);
+            }
+            .custom-navbar .nav-link {
+                padding: 0.75rem 1rem !important;
             }
         }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-content::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 168, 85, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .main-content::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 168, 85, 0.03) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            color: var(--color-accent-gold);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .page-subtitle {
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Form Container */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 576px) {
+            .form-card {
+                padding: 1.5rem;
+                border-radius: 16px;
+            }
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: var(--color-accent-gold);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-label .required {
+            color: var(--color-error);
+            margin-left: 2px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            color: var(--color-text-primary);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control::placeholder {
+            color: var(--color-text-secondary);
+            opacity: 0.7;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-accent-gold);
+            box-shadow: 0 0 0 3px rgba(212, 168, 85, 0.15);
+            background: var(--color-bg-card);
+        }
+
+        .form-control:hover {
+            border-color: var(--color-accent-gold-dark);
+        }
+
+        .form-control.is-invalid {
+            border-color: var(--color-error);
+        }
+
+        .form-control.is-valid {
+            border-color: var(--color-success);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .input-icon-wrapper {
+            position: relative;
+        }
+
+        .input-icon-wrapper .form-control {
+            padding-left: 2.75rem;
+        }
+
+        .input-icon-wrapper .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-accent-gold);
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+
+        .input-icon-wrapper textarea ~ .input-icon {
+            top: 1rem;
+            transform: none;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            background: linear-gradient(135deg, var(--color-accent-gold) 0%, var(--color-accent-gold-dark) 100%);
+            color: var(--color-bg-primary);
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 20px rgba(212, 168, 85, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 168, 85, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-submit .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--color-bg-primary);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .btn-submit.loading .spinner {
+            display: block;
+        }
+
+        .btn-submit.loading .btn-text {
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Contact Info Cards */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--color-text-primary);
+            transition: var(--transition-smooth);
+        }
+
+        .contact-card:hover {
+            border-color: var(--color-accent-gold);
+            transform: translateY(-2px);
+            color: var(--color-text-primary);
+        }
+
+        .contact-card i {
+            font-size: 1.25rem;
+            color: var(--color-accent-gold);
+        }
+
+        .contact-card span {
+            font-size: 0.9rem;
+        }
+
+        /* Success/Error Messages */
+        .alert {
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .alert-success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: var(--color-success);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: var(--color-error);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--color-bg-secondary) 0%, #1f1e19 100%);
+            padding: 2rem 0;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--color-accent-gold);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-text {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .social-link {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .social-link:hover {
+            background: var(--color-accent-gold);
+            border-color: var(--color-accent-gold);
+            color: var(--color-bg-primary);
+            transform: translateY(-2px);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-accent-gold);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
     </style>
 </head>
-
 <body>
 
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top shadow">
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top">
     <div class="container">
-        <a class="navbar-brand fs-3 fw-semibold" href="/"><i class="bi bi-droplet-half me-2"></i>Vandan Groundnut Oil</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <a class="navbar-brand" href="/">
+            <i class="bi bi-droplet-half me-2"></i>Vandan Oil
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
-            <ul class="navbar-nav gap-3">
+            <ul class="navbar-nav gap-2">
                 <li class="nav-item">
-                    <a class="nav-link fs-5" href="/product"><i class="bi bi-box-seam me-1"></i>Products</a>
+                    <a class="nav-link" href="/"><i class="bi bi-house me-1"></i>Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link fs-5" href="/enquiry"><i class="bi bi-envelope me-1"></i>Enquiry</a>
+                    <a class="nav-link" href="/product"><i class="bi bi-box-seam me-1"></i>Products</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link fs-5" href="/about"><i class="bi bi-info-circle me-1"></i>About Us</a>
+                    <a class="nav-link" href="/enquiry"><i class="bi bi-envelope me-1"></i>Enquiry</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/about"><i class="bi bi-info-circle me-1"></i>About</a>
                 </li>
             </ul>
         </div>
     </div>
 </nav>
 
-<!-- Enquiry Form -->
-<div class="container my-5">
-    <h2 class="text-center mb-4"><i class="bi bi-question-circle me-2"></i>Send Us Your Enquiry</h2>
-    <form action="#" th:action="@{/enquiry}" th:object="${enquiry}" method="post" class="col-lg-6 mx-auto">
-        <div class="mb-3">
-            <label for="name" class="form-label">Your Name</label>
-            <input type="text" class="form-control" id="name" th:field="*{name}" required>
+<!-- Main Content -->
+<main class="main-content">
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header animate-fade-in">
+            <h1 class="page-title">
+                <i class="bi bi-chat-square-text"></i> Send Us Your Enquiry
+            </h1>
+            <p class="page-subtitle">
+                Have questions about our products or want to place an order? Fill out the form below and we&apos;ll get back to you within 24 hours.
+            </p>
         </div>
 
-        <div class="mb-3">
-            <label for="contact" class="form-label">Contact Number</label>
-            <input type="text" class="form-control" id="contact" th:field="*{contact}" required>
-        </div>
+        <!-- Form Container -->
+        <div class="form-container animate-fade-in delay-1">
+            <div class="form-card">
+                <!-- Success Message (shown via Thymeleaf) -->
+                <div th:if="${success}" class="alert alert-success">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Thank you! Your enquiry has been submitted successfully. We&apos;ll contact you soon.</span>
+                </div>
 
-        <div class="mb-3">
-            <label for="query" class="form-label">Your Message</label>
-            <textarea class="form-control" id="query" rows="4" th:field="*{query}" required></textarea>
-        </div>
+                <!-- Error Message (shown via Thymeleaf) -->
+                <div th:if="${error}" class="alert alert-error">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span th:text="${error}">An error occurred. Please try again.</span>
+                </div>
 
-        <div class="text-center">
-            <button type="submit" class="btn btn-gold px-4 py-2">Send <i class="bi bi-send ms-1"></i></button>
+                <form action="#" th:action="@{/enquiry}" th:object="${enquiry}" method="post" id="enquiryForm" novalidate>
+                    <!-- Name Field -->
+                    <div class="form-group">
+                        <label for="name" class="form-label">
+                            Your Name <span class="required">*</span>
+                        </label>
+                        <div class="input-icon-wrapper">
+                            <i class="bi bi-person input-icon"></i>
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="name" 
+                                th:field="*{name}" 
+                                placeholder="Enter your full name"
+                                required
+                                minlength="2"
+                                maxlength="100"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Contact Field -->
+                    <div class="form-group">
+                        <label for="contact" class="form-label">
+                            Contact Number <span class="required">*</span>
+                        </label>
+                        <div class="input-icon-wrapper">
+                            <i class="bi bi-telephone input-icon"></i>
+                            <input 
+                                type="tel" 
+                                class="form-control" 
+                                id="contact" 
+                                th:field="*{contact}" 
+                                placeholder="Enter your mobile number"
+                                required
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Message Field -->
+                    <div class="form-group">
+                        <label for="query" class="form-label">
+                            Your Message <span class="required">*</span>
+                        </label>
+                        <div class="input-icon-wrapper">
+                            <i class="bi bi-chat-text input-icon"></i>
+                            <textarea 
+                                class="form-control" 
+                                id="query" 
+                                th:field="*{query}" 
+                                placeholder="Tell us about your requirements, preferred quantity, delivery location, or any questions..."
+                                required
+                                minlength="10"
+                                maxlength="1000"
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <span class="btn-text">
+                            <i class="bi bi-send"></i> Send Enquiry
+                        </span>
+                        <span class="spinner"></span>
+                    </button>
+                </form>
+
+                <!-- Alternative Contact Options -->
+                <div class="contact-info">
+                    <a href="tel:+918735070617" class="contact-card">
+                        <i class="bi bi-telephone-fill"></i>
+                        <span>+91-8735070617</span>
+                    </a>
+                    <a href="https://wa.me/918735070617" target="_blank" class="contact-card">
+                        <i class="bi bi-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="mailto:vandanoil24@gmail.com" class="contact-card">
+                        <i class="bi bi-envelope-fill"></i>
+                        <span>Email Us</span>
+                    </a>
+                </div>
+            </div>
         </div>
-    </form>
-</div>
+    </div>
+</main>
 
 <!-- Footer -->
-<footer class="footer text-white text-center py-4 mt-5">
-    <p>
-        <i class="bi bi-telephone"></i>
-        <a href="tel:+918735070617">+91-8735070617</a> |
-        <i class="bi bi-telephone"></i>
-        <a href="tel:+919428919992">+91-9428919992</a>
-        <br>
-        <i class="bi bi-envelope-fill"></i>
-        <a href="mailto:vandanoil24.com">vandanoil24@gmail.com</a>
-    </p>
-    <p>
-        <i class="bi bi-instagram"></i>
-        <a href="https://www.instagram.com/vandan_oil?igsh=YWFmNW43OHYyZ2Zi" target="_blank">Follow us @vandan_oil</a>
-    </p>
+<footer class="footer">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-md-4">
+                <div class="footer-brand">
+                    <i class="bi bi-droplet-half"></i> Vandan Oil
+                </div>
+                <p class="footer-text mb-0">Pure groundnut oil from Mehsana, Gujarat</p>
+            </div>
+            <div class="col-md-4 text-md-center">
+                <ul class="footer-links justify-content-md-center">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/product">Products</a></li>
+                    <li><a href="/about">About</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <div class="social-links justify-content-md-end">
+                    <a href="https://www.instagram.com/vandan_oil?igsh=YWFmNW43OHYyZ2Zi" target="_blank" class="social-link" aria-label="Follow us on Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="mailto:vandanoil24@gmail.com" class="social-link" aria-label="Send us an email">
+                        <i class="bi bi-envelope"></i>
+                    </a>
+                    <a href="tel:+918735070617" class="social-link" aria-label="Call us">
+                        <i class="bi bi-telephone"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 </footer>
 
+<!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Form validation and UX enhancements
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('enquiryForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Real-time validation feedback
+        const inputs = form.querySelectorAll('.form-control');
+        inputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                validateField(this);
+            });
+
+            input.addEventListener('input', function() {
+                if (this.classList.contains('is-invalid')) {
+                    validateField(this);
+                }
+            });
+        });
+
+        function validateField(field) {
+            if (field.checkValidity()) {
+                field.classList.remove('is-invalid');
+                field.classList.add('is-valid');
+            } else {
+                field.classList.remove('is-valid');
+                field.classList.add('is-invalid');
+            }
+        }
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            let isValid = true;
+            inputs.forEach(input => {
+                validateField(input);
+                if (!input.checkValidity()) {
+                    isValid = false;
+                }
+            });
+
+            if (!isValid) {
+                e.preventDefault();
+                return;
+            }
+
+            // Show loading state
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.custom-navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    });
+</script>
 </body>
 </html>
